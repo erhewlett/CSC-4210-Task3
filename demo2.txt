@@ -1,0 +1,15 @@
+# short demo for step mode
+# stays mostly in L1 so each step shows something quickly
+
+WRITE 200 11
+WRITE 201 22
+WRITE 202 33
+READ 200
+READ 201
+WRITE 203 44
+WRITE 204 55
+WRITE 205 66
+WRITE 206 77
+WRITE 207 88
+WRITE 208 99
+READ 202

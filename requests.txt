@@ -1,0 +1,42 @@
+# CSC 4210 — Task 3 Request File
+# Format: READ <addr>  |  WRITE <addr> <value>
+# Addresses 0-63 are preloaded into SSD at startup (SSD_PRELOAD_COUNT = 64)
+
+# --- Initial reads: all miss L1/L2/L3/DRAM, hit SSD → trigger full journey up
+READ 0
+READ 1
+READ 2
+READ 3
+READ 4
+READ 5
+READ 6
+READ 7
+
+# --- Re-reads: should hit L1 (already propagated up)
+READ 0
+READ 1
+
+# --- New addresses: continue filling caches
+READ 8
+READ 9
+READ 10
+READ 11
+
+# --- Write new data directly into L1
+WRITE 100 305419896
+WRITE 101 2882400018
+
+# --- Read back written values (should hit L1)
+READ 100
+READ 101
+
+# --- Access enough addresses to force L1 evictions (L1 capacity = 8)
+READ 12
+READ 13
+READ 14
+READ 15
+READ 16
+
+# --- Re-read early addresses — may hit L2/L3 after being evicted from L1
+READ 2
+READ 3
